@@ -1,0 +1,45 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://roaming-guide.dev/schema/agent-message.schema.json",
+  "title": "AgentMessage",
+  "type": "object",
+  "required": ["messageId", "from", "to", "action", "payload", "timestamp", "traceId"],
+  "properties": {
+    "messageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "from": {
+      "type": "string",
+      "minLength": 1
+    },
+    "to": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": ["object", "array", "string", "number", "boolean", "null"]
+    },
+    "timestamp": {
+      "type": "integer"
+    },
+    "traceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "replyTo": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["string", "number", "boolean"]
+      }
+    }
+  },
+  "additionalProperties": false
+}
